@@ -26,6 +26,16 @@
         treefmt-nix.follows = "treefmt-nix";
       };
     };
+
+    document-skills = {
+      url = "github:nhooey/document-skills";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+      };
+    };
   };
 
   outputs =
@@ -48,7 +58,12 @@
       flake.homeModules.default = import ./nix/home-module.nix self;
 
       perSystem =
-        { pkgs, config, ... }:
+        {
+          pkgs,
+          config,
+          system,
+          ...
+        }:
         {
           packages.default = pkgs.callPackage ./package.nix { };
 
@@ -65,6 +80,10 @@
               ruff-format.enable = true;
             };
             settings.formatter.ruff-format.options = [ "--line-length=120" ];
+            settings.formatter.markdown-sentence-per-line = {
+              command = pkgs.lib.getExe inputs.document-skills.packages.${system}.markdown-sentence-per-line;
+              includes = [ "*.md" ];
+            };
           };
 
           devshells.default = {
