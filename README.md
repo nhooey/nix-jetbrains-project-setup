@@ -26,7 +26,7 @@ A file is written only when its bytes would change, so an open IDE gets no "relo
 ## Use
 
 ```console
-$ cd ~/git/nhooey/eventura && nix-jetbrains-project-setup apply
+$ cd ~/src/example-app && nix-jetbrains-project-setup apply
 $ nix-jetbrains-project-setup apply --jvm      # JVM options of every IDE only
 $ nix-jetbrains-project-setup apply --all      # every project in the config, plus JVM options
 $ nix-jetbrains-project-setup --check --json   # report drift, change nothing
@@ -91,7 +91,7 @@ Lists of things are on/off attribute sets, so a GUI change can be written down a
   "removeJvmOptions": ["-XX:+UseConcMarkSweepGC", "-XX:+UseParNewGC", "-XX:+AggressiveOpts",
                        "-XX:CMSInitiatingOccupancyFraction=*"],
   "projects": {
-    "~/git/nhooey/eventura": { "excludeFolders": { ".nix": false }, "sdks": { "python": "nixpkgs#python3" } }
+    "~/src/example-app": { "excludeFolders": { ".nix": false }, "sdks": { "python": "nixpkgs#python3" } }
   }
 }
 ```
@@ -114,7 +114,7 @@ An unknown key, a project-scoped entry with a global-only key, or a value of the
 
 ```json
 [
-  {"project": "~/git/nhooey/eventura", "path": "excludePatterns.result", "value": false, "was": true, "source": "eventura.iml"},
+  {"project": "~/src/example-app", "path": "excludePatterns.result", "value": false, "was": true, "source": "example-app.iml"},
   {"ide": "IntelliJIdea2026.2", "path": "jvmOptions.\"-Xmx4096m\"", "value": false, "was": true, "source": "idea.vmoptions"}
 ]
 ```
@@ -126,7 +126,7 @@ An unknown key, a project-scoped entry with a global-only key, or a value of the
   `"value": true, "was": false` is a line added inside the block in the IDE.
 - `source` is the file the change was found in.
 
-An agent folds each object into the user's MyNixOS / Home Manager settings by setting `path` to `value`, e.g. `programs.nix-jetbrains-project-setup.projects."~/git/nhooey/eventura".excludePatterns.result = false;`.
+An agent folds each object into the user's MyNixOS / Home Manager settings by setting `path` to `value`, e.g. `programs.nix-jetbrains-project-setup.projects."~/src/example-app".excludePatterns.result = false;`.
 After the switch, the next run sees the config agree with the GUI and clears the opt-outs; `--check` then exits 0.
 
 ## Home Manager module
@@ -141,7 +141,7 @@ After the switch, the next run sees the config agree with the GUI and clears the
     excludeFolders.target = true;
     jvmOptions."-XX:+UseG1GC" = true;
     removeJvmOptions = [ "-XX:+UseConcMarkSweepGC" ];
-    projects."~/git/nhooey/eventura".sdks.jdk = "nixpkgs#jdk21";
+    projects."~/src/example-app".sdks.jdk = "nixpkgs#jdk21";
     # runOnActivation = true;  # default
   };
 }
