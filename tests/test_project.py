@@ -146,7 +146,7 @@ class ExcludeTests(Base):
         self.assertEqual(self.read(self.iml), APPLIED_IML)
 
     def test_iml_inside_idea(self):
-        root = self.project("temptask", iml_in_idea=True)
+        root = self.project("example-tool", iml_in_idea=True)
         self.cli(root)
         self.assertEqual(self.read(self.iml), APPLIED_IML)
 

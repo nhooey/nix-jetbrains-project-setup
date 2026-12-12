@@ -90,7 +90,7 @@ in
       type = types.attrsOf (types.submodule { options = projectOptions; });
       default = { };
       example = {
-        "~/git/nhooey/eventura".excludeFolders.target = true;
+        "~/src/example-app".excludeFolders.target = true;
       };
       description = "Per-project settings, keyed by path (`~` allowed).";
     };
