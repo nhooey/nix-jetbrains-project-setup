@@ -16,15 +16,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # The `flakeModules.devshellSkills` module for the dev shell. The dev
-    # shell's skills live in the `skills-devshell/` sub-flake, run at
-    # runtime, so this flake carries no skill inputs.
-    agent-skill-flake = {
-      url = "github:nhooey/agent-skill-flake";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        treefmt-nix.follows = "treefmt-nix";
-      };
+    devshell = {
+      url = "github:numtide/devshell";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     document-skills = {
@@ -49,11 +43,9 @@
       systems = import systems;
 
       imports = [
-        inputs.agent-skill-flake.flakeModules.devshellSkills
+        inputs.devshell.flakeModule
         inputs.treefmt-nix.flakeModule
       ];
-
-      agent-skill-flake.devshellSkills.name = "nix-jetbrains-project-setup";
 
       flake.homeModules.default = import ./nix/home-module.nix self;
 
