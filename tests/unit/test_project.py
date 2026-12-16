@@ -4,9 +4,11 @@
 import json
 import os
 import subprocess
+import sys
 import unittest
 
-from support import APPLIED_IML, IML, Base, njps
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "helpers"))
+from support import APPLIED_IML, IML, Base, njps  # noqa: E402
 
 
 class ExcludeTests(Base):

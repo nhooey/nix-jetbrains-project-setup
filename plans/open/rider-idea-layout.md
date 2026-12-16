@@ -2,7 +2,7 @@
 title: Rider's .idea/.idea.<name>/ layout gets the same excludes
 state: proposed
 kind: end-state
-touches: [src/nix_jetbrains_project_setup.py]
+touches: [src/nix_jetbrains_project_setup/cli.py]
 ---
 
 # Rider's `.idea/.idea.<name>/` layout gets the same excludes

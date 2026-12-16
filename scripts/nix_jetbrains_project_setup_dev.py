@@ -12,7 +12,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-COMMAND = os.path.join("src", "nix_jetbrains_project_setup.py")
+COMMAND = os.path.join("src", "nix_jetbrains_project_setup", "cli.py")
 
 
 def build_parser():
@@ -24,7 +24,7 @@ def build_parser():
 
     test = commands.add_parser(
         "test",
-        help="run the unittest suite (python3 -m unittest discover -s tests)",
+        help="run the unittest suite (python3 -m unittest discover -s tests/unit)",
         description="Run the unittest suite. Fast; no Nix build.",
     )
     test.add_argument("-v", "--verbose", action="store_true", help="list each test as it runs")
@@ -56,7 +56,7 @@ def build_parser():
         "run",
         usage="%(prog)s [-h] [ARG ...]",
         help="run nix-jetbrains-project-setup from the checkout, in the current directory",
-        description="Run src/nix_jetbrains_project_setup.py with the given arguments, "
+        description="Run src/nix_jetbrains_project_setup/cli.py with the given arguments, "
         "without installing it; put -- before an argument that is also an option here, such as -- --help. "
         "It acts on real IDE and project files, as the installed command does.",
     )
@@ -81,7 +81,7 @@ def plan(args, root, cwd):
     if args.command == "test":
         verbose = ["-v"] if args.verbose else []
         patterns = [arg for pattern in args.patterns for arg in ("-k", pattern)]
-        return [sys.executable, "-m", "unittest", "discover", "-s", "tests", *verbose, *patterns], root
+        return [sys.executable, "-m", "unittest", "discover", "-s", "tests/unit", *verbose, *patterns], root
     if args.command == "check":
         return ["nix", "flake", "check", *args.extra], root
     if args.command == "fmt":

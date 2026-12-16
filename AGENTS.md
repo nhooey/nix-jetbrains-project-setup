@@ -1,21 +1,21 @@
 # Working on this repository
 
-`src/nix_jetbrains_project_setup.py` is the whole command: Python 3, standard library only.
-`package.nix` installs it as `bin/nix-jetbrains-project-setup` and runs the tests in its `checkPhase`; `nix/home-module.nix` is the Home Manager module (`homeModules.default`).
+`src/nix_jetbrains_project_setup/cli.py` is the whole command: Python 3, standard library only (with `src/nix_jetbrains_project_setup/defaults.json` and root `pyproject.toml`).
+`nix/package.nix` installs it as `bin/nix-jetbrains-project-setup` and runs the tests in its `checkPhase`; `nix/modules/home-manager/default.nix` is the Home Manager module (`homeModules.default`).
 `README.md` describes the behavior, the config and the drift JSON.
-Plans live in `agents/plans/` (skill `coding-agent-plans-as-graph`).
+Plans live in `plans/` (skill `coding-agent-plans-as-graph`).
 
 ## Checks
 
 There is no CI.
-The dev shell's `nix-jetbrains-project-setup-dev` (`dev/nix_jetbrains_project_setup_dev.py`, in its menu) runs them; each token has `--help`.
+The dev shell's `nix-jetbrains-project-setup-dev` (`scripts/nix_jetbrains_project_setup_dev.py`, in its menu) runs them; each token has `--help`.
 Before committing, run:
 
-- `nix-jetbrains-project-setup-dev check`: formatting (nixfmt, ruff), the package build, which runs the unittest suite, and `nix/home-module-test.nix`, which evaluates the Home Manager module against stub options.
+- `nix-jetbrains-project-setup-dev check`: formatting (nixfmt, ruff), the package build, which runs the unittest suite, and `tests/integration/home-module.nix`, which evaluates the Home Manager module against stub options.
   Stage new files first, since Nix only sees tracked ones; it warns about untracked files.
 - `nix-jetbrains-project-setup-dev test [-v] [-k PATTERN]` for a quick run, and `nix-jetbrains-project-setup-dev fmt` to format.
   `nix-jetbrains-project-setup-dev run ARG ...` runs the command from the checkout, on real files.
-  `tests/support.py` holds the temp-dir fixtures, `test_units.py` the pure functions, `test_dev.py` the dev tool, and the other modules drive `main()` end to end.
+  `tests/helpers/support.py` holds the temp-dir fixtures, `tests/unit/test_units.py` the pure functions, `tests/unit/test_dev.py` the dev tool, and the other modules in `tests/unit/` drive `main()` end to end.
 
 ## Rules
 

@@ -15,8 +15,8 @@ import tempfile
 import unittest
 from unittest import mock
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-import nix_jetbrains_project_setup as njps  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
+from nix_jetbrains_project_setup import cli as njps  # noqa: E402
 
 MODULES_XML = """<?xml version="1.0" encoding="UTF-8"?>
 <project version="4">

@@ -11,11 +11,13 @@ stdenvNoCC.mkDerivation {
   version = "0.1.0";
 
   src = lib.fileset.toSource {
-    root = ./.;
+    root = ../.;
     fileset = lib.fileset.unions [
-      ./dev
-      ./src
-      ./tests
+      ../pyproject.toml
+      ../scripts
+      ../src
+      ../tests/helpers
+      ../tests/unit
     ];
   };
 
@@ -34,7 +36,7 @@ stdenvNoCC.mkDerivation {
     runHook preCheck
     export HOME=$TMPDIR/home
     mkdir -p "$HOME"
-    python3 -m unittest discover -s tests -v
+    python3 -m unittest discover -s tests/unit -v
     runHook postCheck
   '';
 
@@ -45,9 +47,9 @@ stdenvNoCC.mkDerivation {
   installPhase = ''
     runHook preInstall
     share=$out/share/nix-jetbrains-project-setup
-    install -D -m u=rwx,go=rx src/nix_jetbrains_project_setup.py $share/nix_jetbrains_project_setup.py
-    install -D -m u=rw,go=r src/defaults.json $share/defaults.json
-    makeWrapper $share/nix_jetbrains_project_setup.py $out/bin/nix-jetbrains-project-setup \
+    install -D -m u=rwx,go=rx src/nix_jetbrains_project_setup/cli.py $share/cli.py
+    install -D -m u=rw,go=r src/nix_jetbrains_project_setup/defaults.json $share/defaults.json
+    makeWrapper $share/cli.py $out/bin/nix-jetbrains-project-setup \
       --suffix PATH : ${lib.makeBinPath [ git ]}
     runHook postInstall
   '';

@@ -1,4 +1,4 @@
-# Evaluates nix/home-module.nix against stub declarations of the few Home
+# Evaluates nix/modules/home-manager/default.nix against stub declarations of the few Home
 # Manager options it sets, so the check needs no home-manager input. It
 # compares the generated config JSON with the expected one and checks the
 # activation script and the disabled cases.
@@ -48,7 +48,7 @@ let
     (hmLib.evalModules {
       modules = [
         stubs
-        (import ./home-module.nix self)
+        (import ../../nix/modules/home-manager self)
         { _module.args.pkgs = pkgs; }
         { programs.nix-jetbrains-project-setup = settings; }
       ];
