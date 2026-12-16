@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nix-jetbrains-project-setup"
+version = "0.1.0"
+description = "Set up JetBrains IDEs for Nix projects without touching version control"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/nhooey/nix-jetbrains-project-setup"
+Repository = "https://github.com/nhooey/nix-jetbrains-project-setup"
+
+[project.scripts]
+nix-jetbrains-project-setup = "nix_jetbrains_project_setup.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+nix_jetbrains_project_setup = ["defaults.json"]
+
+[tool.ruff]
+line-length = 120

@@ -10,7 +10,7 @@ import sys
 import unittest
 from unittest import mock
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "dev"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "scripts"))
 import nix_jetbrains_project_setup_dev as dev  # noqa: E402
 
 ROOT, CWD = "/repo", "/elsewhere"
@@ -33,7 +33,7 @@ def parse_error(*argv):
 
 class TestPlan(unittest.TestCase):
     def test_test_runs_unittest_discover_from_the_root(self):
-        self.assertEqual(planned("test"), ([sys.executable, "-m", "unittest", "discover", "-s", "tests"], ROOT))
+        self.assertEqual(planned("test"), ([sys.executable, "-m", "unittest", "discover", "-s", "tests/unit"], ROOT))
 
     def test_test_passes_verbose_and_each_pattern(self):
         command, _ = planned("test", "-v", "-k", "Cli", "-k", "Jvm")

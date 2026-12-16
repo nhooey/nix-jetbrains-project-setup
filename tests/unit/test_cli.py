@@ -3,9 +3,11 @@
 import contextlib
 import io
 import os
+import sys
 import unittest
 
-from support import APPLIED_IML, Base, njps
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "helpers"))
+from support import APPLIED_IML, Base, njps  # noqa: E402
 
 
 class CliTests(Base):

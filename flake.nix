@@ -10,26 +10,6 @@
     };
 
     systems.url = "github:nix-systems/default";
-
-    treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    devshell = {
-      url = "github:numtide/devshell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    document-skills = {
-      url = "github:nhooey/document-skills";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        systems.follows = "systems";
-        flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
-      };
-    };
   };
 
   outputs =
@@ -43,59 +23,31 @@
       systems = import systems;
 
       imports = [
-        inputs.devshell.flakeModule
-        inputs.treefmt-nix.flakeModule
+        inputs.flake-parts.flakeModules.partitions
       ];
 
-      flake.homeModules.default = import ./nix/home-module.nix self;
+      partitionedAttrs = {
+        checks = "dev";
+        devShells = "dev";
+        formatter = "dev";
+      };
+
+      partitions.dev = {
+        extraInputsFlake = ./dev;
+        module = {
+          imports = [ ./dev/flake-module.nix ];
+        };
+      };
+
+      flake.homeModules.default = import ./nix/modules/home-manager self;
 
       perSystem =
         {
           pkgs,
-          config,
-          system,
           ...
         }:
         {
-          packages.default = pkgs.callPackage ./package.nix { };
-
-          checks = {
-            # The unittest suite runs in the package's checkPhase.
-            package = config.packages.default;
-            home-module = import ./nix/home-module-test.nix { inherit pkgs self; };
-          };
-
-          treefmt = {
-            projectRootFile = "flake.nix";
-            programs = {
-              nixfmt.enable = true;
-              ruff-format.enable = true;
-            };
-            settings.formatter.ruff-format.options = [ "--line-length=120" ];
-            settings.formatter.markdown-sentence-per-line = {
-              command = pkgs.lib.getExe inputs.document-skills.packages.${system}.markdown-sentence-per-line;
-              includes = [ "*.md" ];
-            };
-          };
-
-          devshells.default = {
-            # The motd keeps the project's name, but the launcher must not
-            # shadow the installed `nix-jetbrains-project-setup` command.
-            name = "nix-jetbrains-project-setup-devshell";
-            packages = [
-              pkgs.python3
-              pkgs.git
-              pkgs.ruff
-            ];
-            commands = [
-              {
-                category = "dev";
-                name = "nix-jetbrains-project-setup-dev";
-                help = "test | check | fmt | run: the unittest suite, nix flake check, nix fmt, the command from the checkout";
-                command = ''exec python3 "$PRJ_ROOT/dev/nix_jetbrains_project_setup_dev.py" "$@"'';
-              }
-            ];
-          };
+          packages.default = pkgs.callPackage ./nix/package.nix { };
         };
     };
 }

@@ -79,7 +79,7 @@ An opt-out clears itself once the config agrees with it, e.g. once the config sa
 ## Config
 
 JSON at `$XDG_CONFIG_HOME/nix-jetbrains-project-setup/config.json` (default `~/.config/…`), or `--config FILE`.
-Every key and its default is in [`src/defaults.json`](src/defaults.json), which is installed beside the command and read on every run; your file names only what it changes, and with no file the command runs on the defaults.
+Every key and its default is in [`src/nix_jetbrains_project_setup/defaults.json`](src/nix_jetbrains_project_setup/defaults.json), which is installed beside the command and read on every run; your file names only what it changes, and with no file the command runs on the defaults.
 Lists of things are on/off attribute sets, so a GUI change can be written down as `false`:
 
 ```json

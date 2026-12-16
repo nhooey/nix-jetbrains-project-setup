@@ -3,7 +3,7 @@ title: The project SDK is set in .idea/misc.xml
 state: proposed
 kind: end-state
 needs: [sdks-in-jdk-table]
-touches: [src/nix_jetbrains_project_setup.py]
+touches: [src/nix_jetbrains_project_setup/cli.py]
 ---
 
 # The project SDK is set in `.idea/misc.xml`

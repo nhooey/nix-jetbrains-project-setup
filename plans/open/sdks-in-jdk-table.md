@@ -2,7 +2,7 @@
 title: Each SDK is registered in the IDE-wide jdk.table.xml
 state: proposed
 kind: end-state
-touches: [src/nix_jetbrains_project_setup.py]
+touches: [src/nix_jetbrains_project_setup/cli.py]
 ---
 
 # Each SDK is registered in the IDE-wide `jdk.table.xml`

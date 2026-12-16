@@ -3,9 +3,11 @@ small helpers. These take values and return values, so they need no files
 beyond the temp dir vmoptions_name() lists."""
 
 import os
+import sys
 import unittest
 
-from support import Base, njps
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "helpers"))
+from support import Base, njps  # noqa: E402
 
 SRC = "proj.iml"
 

@@ -2,9 +2,11 @@
 
 import json
 import os
+import sys
 import unittest
 
-from support import VMOPTIONS, Base, njps
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "helpers"))
+from support import VMOPTIONS, Base, njps  # noqa: E402
 
 
 class JvmTests(Base):
