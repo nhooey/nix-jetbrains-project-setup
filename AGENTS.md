@@ -3,7 +3,7 @@
 `src/nix_jetbrains_project_setup/cli.py` is the whole command: Python 3, standard library only (with `src/nix_jetbrains_project_setup/defaults.json` and root `pyproject.toml`).
 `nix/package.nix` installs it as `bin/nix-jetbrains-project-setup` and runs the tests in its `checkPhase`; `nix/modules/home-manager/default.nix` is the Home Manager module (`homeModules.default`).
 `README.md` describes the behavior, the config and the drift JSON.
-Plans live in `plans/` (skill `coding-agent-plans-as-graph`).
+Plans live in `plans/` (skill `software-design-declarative-plan-graph`).
 
 ## Checks
 

@@ -1,25 +1,14 @@
 # Plans
 
-<!-- Written by plans.py overview; edit the nodes, not this file. -->
+Active multi-step plans for `nix-jetbrains-project-setup` live under `plans/` as declarative Markdown graphs.
+Run `plans status` for rollups and `plans ready` for unblocked work waves.
 
-## In progress (0)
+## Active plans
 
-None.
+| Plan | Kind | Essence |
+| --- | --- | --- |
+| [JetBrains SDK and Rider support](jetbrains-sdk-and-rider-support/_0-overview.md) | Feature | Register Nix-linked SDKs in IDE-wide `jdk.table.xml`, wire project SDKs in `.idea/misc.xml`, and apply excludes to Rider's `.idea/.idea.<name>/` layout. |
 
-## Ready (0)
+## Boundaries & cross-plan order
 
-None.
-
-## Blocked (0)
-
-None.
-
-## Proposed (3)
-
-- [The project SDK is set in .idea/misc.xml](open/project-sdk-in-misc-xml.md) `project-sdk-in-misc-xml`
-- [Rider's .idea/.idea.<name>/ layout gets the same excludes](open/rider-idea-layout.md) `rider-idea-layout`
-- [Each SDK is registered in the IDE-wide jdk.table.xml](open/sdks-in-jdk-table.md) `sdks-in-jdk-table`
-
-## Closed
-
-0 in [closed/](closed/): 0 implemented, 0 rejected, 0 abandoned, 0 superseded.
+- **JetBrains SDK and Rider support:** Scoped to JetBrains IDE metadata files (`jdk.table.xml`, `.idea/misc.xml`, and Rider `.idea/.idea.<name>/` excludes) managed by `src/nix_jetbrains_project_setup/cli.py`.
